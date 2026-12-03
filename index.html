@@ -1346,17 +1346,14 @@ document.addEventListener('click',e=>{
 /* ===== 파일 검색 ===== */
 (function(){
   const inp=$('#q'); const box=document.createElement('div'); box.id='sresults'; $('#desktop').appendChild(box);
-  const ALIAS={som:'쏨',sang:'1oo',tae:'어감독'};
+  const ALIAS={som:'쏨',sang:'1oo',tae:'어감독',failf:'휴지통 › 실패'};
   const norm=t=>String(t).toLowerCase().replace(/\s+/g,'');
   function items(){
     const out=[];
     Object.entries(FOLDERS).forEach(([fid,f])=>{
-      if(fid==='trashfail') return;
       out.push({name:ALIAS[fid]||f.title,sub:'폴더',alt:f.title,run:()=>openFolder(fid)});
       f.files.forEach(x=>out.push({name:x.name,sub:ALIAS[fid]||f.title,run:()=>openFile(fid,x)}));
     });
-    FOLDERS.trashfail.files.forEach(x=>out.push({name:x.name,sub:'휴지통 › 종이 찹 실패 모음',run:()=>openFile('trashfail',x)}));
-    out.push({name:'종이 찹 실패 모음',sub:'휴지통',run:()=>openFolder('trashfail')});
     return out;
   }
   let res=[], act=0;
